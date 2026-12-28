@@ -13,7 +13,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 URL = "https://api.restcountries.com/countries/v5"
 FIELDS = "names.common,codes.alpha_3,capitals,region,subregion,area.kilometers,population"
-PAGE_SIZE = 100                      # maximum allowed on the free plan
+PAGE_SIZE = 100   # maximum allowed on the free plan
 RAW_PATH = Path("data/raw/countries_raw.json")
 
 log = logging.getLogger(__name__)
