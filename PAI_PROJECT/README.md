@@ -84,16 +84,13 @@ pip install -r requirements.txt
 ### 3. Add your API key
 REST Countries v5 needs a **free** API key. Sign up at <https://restcountries.com/sign-up>, then either:
 
-- create a file named `api_key.txt` in the project folder and paste the key inside, **or**
-- set an environment variable:
-  ```bash
-  # macOS / Linux
-  export RESTCOUNTRIES_API_KEY="your_key_here"
-  # Windows (PowerShell)
-  $env:RESTCOUNTRIES_API_KEY="your_key_here"
-  ```
+Create a file named `.env` in the project folder (next to `main.py`) with one line:
 
-> ⚠️ Never commit your key. Add `api_key.txt` to `.gitignore`.
+```
+RESTCOUNTRIES_API_KEY=your_key_here
+```
+
+> ⚠️ Never commit your key. `.env` is listed in `.gitignore`. See `.env.example` for the format.
 
 ### 4. Run the pipeline
 ```bash

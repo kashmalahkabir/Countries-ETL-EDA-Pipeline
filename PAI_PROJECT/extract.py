@@ -1,33 +1,36 @@
 """EXTRACT: download country data from the REST Countries API (v5) and save it raw.
 
-v5 needs a FREE API key (sign up at https://restcountries.com/sign-up).
-Put the key in a file called api_key.txt (one line) next to this script,
-or set the environment variable RESTCOUNTRIES_API_KEY.
+v5 needs a FREE API key (https://restcountries.com/sign-up).
+Put it in a file called .env next to this script:
+RESTCOUNTRIES_API_KEY=your_key
 """
 import json
 import logging
-import os
 from pathlib import Path
 
 import requests
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 URL = "https://api.restcountries.com/countries/v5"
 FIELDS = "names.common,codes.alpha_3,capitals,region,subregion,area.kilometers,population"
 PAGE_SIZE = 100                      # maximum allowed on the free plan
 RAW_PATH = Path("data/raw/countries_raw.json")
-KEY_FILE = Path("api_key.txt")
 
 log = logging.getLogger(__name__)
 
 
+class Settings(BaseSettings):
+    """Reads RESTCOUNTRIES_API_KEY from the .env file."""
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    restcountries_api_key: str = ""
+
+
 def get_api_key() -> str:
-    key = os.environ.get("RESTCOUNTRIES_API_KEY", "").strip()
-    if not key and KEY_FILE.exists():
-        key = KEY_FILE.read_text(encoding="utf-8").strip()
+    key = Settings().restcountries_api_key.strip()
     if not key:
         raise SystemExit(
             "No API key found. Sign up free at https://restcountries.com/sign-up, "
-            "then paste your key into a file named api_key.txt in this folder."
+            "then put RESTCOUNTRIES_API_KEY=your_key in a file named .env in this folder."
         )
     return key
 

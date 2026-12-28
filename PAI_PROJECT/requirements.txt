@@ -1,4 +1,6 @@
 requests
 pandas
+numpy
 pydantic>=2
+pydantic-settings
 matplotlib
