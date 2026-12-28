@@ -4,7 +4,8 @@ import sqlite3
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")  # save charts to files, no window needed
+ # save charts to files, no window needed
+matplotlib.use("Agg")  
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -29,7 +30,7 @@ def eda() -> None:
     OUT.mkdir(exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
 
-    # ---------- SQL queries ----------
+    #  SQL queries 
     top10 = query(conn, """
         SELECT name, population FROM countries
         ORDER BY population DESC LIMIT 10""")
@@ -51,7 +52,7 @@ def eda() -> None:
 
     df = query(conn, "SELECT * FROM countries")
 
-    # ---------- IQR outliers: flag, never delete ----------
+    #  IQR outliers: flag, never delete 
     df["population_outlier"] = iqr_flag(df["population"])
     df["area_outlier"] = iqr_flag(df["area"])
     df.to_sql("countries_flagged", conn, if_exists="replace", index=False)
@@ -61,12 +62,12 @@ def eda() -> None:
     outliers[["name", "region", "population", "area",
               "population_outlier", "area_outlier"]].to_csv(OUT / "outliers.csv", index=False)
 
-    # ---------- Summary table ----------
+    #  Summary table 
     summary = df[["population", "area", "density"]].describe().round(2)
     summary.to_csv(OUT / "summary_table.csv")
     regions.to_csv(OUT / "region_comparison.csv", index=False)
 
-    # ---------- Charts ----------
+    #  Charts 
     # 1. Top 10 by population
     plt.figure(figsize=(9, 5))
     plt.barh(top10["name"][::-1], top10["population"][::-1] / 1e6, color="#4c72b0")
@@ -110,7 +111,7 @@ def eda() -> None:
     axes[1].set_title("Area (km²)"); axes[1].set_xticks([])
     plt.tight_layout(); plt.savefig(OUT / "6_boxplots.png", dpi=150); plt.close()
 
-    # ---------- Print results ----------
+    #  Print results 
     print("\nTOP 10 BY POPULATION\n", top10)
     print("\nREGIONS\n", regions)
     print("\nMOST CROWDED\n", most_crowded)
